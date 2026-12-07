@@ -548,9 +548,9 @@ mrs_liosam_core:
   ros_test:
     enabled: false
 
-mrs_uav_unreal_simulation:
+mrs_uav_flightforge_simulator:
   architecture: [amd64, arm64]
-  source: https://github.com/ctu-mrs/mrs_uav_unreal_simulation
+  source: https://github.com/ctu-mrs/mrs_uav_flightforge_simulator
   gitman: true
   git_refs:
     unstable: ros1
