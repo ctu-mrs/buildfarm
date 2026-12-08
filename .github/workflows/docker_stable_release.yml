@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron:  '0 08 * * *'
+    - cron:  '15 08 * * *'
 
   # push:
   #   branches:
