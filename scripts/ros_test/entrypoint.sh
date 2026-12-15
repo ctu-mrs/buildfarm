@@ -31,7 +31,8 @@ echo "$0: installing dependencies using rosdep"
 
 apt-get update
 
-rosdep update --include-eol-distros --rosdistro=noetic
+# retried: one unreachable source fails the whole update, e.g. "HTTP Error 503: Service Unavailable" from github.io
+for i in 1 2 3 4; do rosdep update --include-eol-distros --rosdistro=noetic && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying"; sleep 5; done
 
 rosdep install -y -v --rosdistro=noetic --from-path $WORKSPACE/src
 

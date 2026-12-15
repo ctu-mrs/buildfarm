@@ -5,7 +5,7 @@ FROM ${BASE_IMAGE}
 
 ARG PPA_VARIANT
 
-RUN apt-get update && curl https://ctu-mrs.github.io/ppa-${PPA_VARIANT}/add_ppa.sh | bash && \
+RUN apt-get update && curl -sS --retry 4 --retry-connrefused https://ctu-mrs.github.io/ppa-${PPA_VARIANT}/add_ppa.sh | bash && \
     apt-get --no-install-recommends -y install ros-${ROS_DISTRO}-mrs-uav-system-full \
     gdb keyboard-configuration software-properties-common && \
     # needed for UVDAR and other software utilizing graphics and retried: fetching the PPA key from Launchpad sometimes fails with "Error: retrieving gpg key timed out."
