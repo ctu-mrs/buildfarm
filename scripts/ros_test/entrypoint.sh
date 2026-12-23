@@ -61,6 +61,12 @@ done
 
 echo "$0: tests finished"
 
+# rostest writes the output of the test nodes only into the ROS logs, which go away with the container: keep them in the mounted workspace for the workflow to upload
+if [[ "$FAILED" -ne 0 ]]; then
+  mkdir -p $WORKSPACE/test_logs
+  cp -r ~/.ros/log $WORKSPACE/test_logs/ros || echo "$0: no ROS logs to keep"
+fi
+
 ## | ---------------------- save coverage --------------------- |
 
 if [[ "$FAILED" -eq 0 ]]; then
